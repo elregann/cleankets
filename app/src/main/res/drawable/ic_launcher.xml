@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Converted from Downloads/Cleankets.svg. Kept as a vector so every density stays sharp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:fillColor="#F5E6FD"
+        android:pathData="M148,0H364A148,148 0 0,1 512,148V364A148,148 0 0,1 364,512H148A148,148 0 0,1 0,364V148A148,148 0 0,1 148,0Z" />
+    <path
+        android:fillColor="#BD63F9"
+        android:pathData="M358.8,164.2A138,138 0 1,0 358.8,347.8A112,112 0 0,1 307.6,286.6A60,60 0 1,1 307.6,225.4A112,112 0 0,1 358.8,164.2Z" />
+</vector>

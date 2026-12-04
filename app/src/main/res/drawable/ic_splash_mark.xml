@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash icon only: the purple Cleankets mark from the user's SVG, transparent background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:fillColor="#BD63F9"
+        android:pathData="M358.8,164.2A138,138 0 1,0 358.8,347.8A112,112 0 0,1 307.6,286.6A60,60 0 1,1 307.6,225.4A112,112 0 0,1 358.8,164.2Z" />
+</vector>

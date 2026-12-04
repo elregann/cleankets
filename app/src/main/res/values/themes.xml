@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose draws the UI; the platform theme only supplies a blank canvas. -->
+    <style name="Theme.Cleankets" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Cold-start splash: the user's lavender SVG background with only the mark. -->
+    <style name="Theme.Cleankets.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark</item>
+        <item name="windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+        <item name="postSplashScreenTheme">@style/Theme.Cleankets</item>
+    </style>
+</resources>

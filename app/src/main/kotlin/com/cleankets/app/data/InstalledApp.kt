@@ -1,0 +1,6 @@
+package com.cleankets.app.data
+
+data class InstalledApp(
+    val packageName: String,
+    val label: String,
+)

@@ -1,0 +1,113 @@
+<resources>
+    <string name="app_name">Cleankets</string>
+
+    <string name="accessibility_service_label">Cleankets cache assistant</string>
+    <string name="accessibility_service_description">Opens Android Settings for apps you selected and presses only the Clear cache button. A temporary progress card is shown while a cleanup you started is running. The service reads Settings controls only during that cleanup. It never stores or sends screen content, and it never presses Clear data, Force stop, Uninstall, or Disable.</string>
+
+    <string name="screen_disclosure_title">Before you continue</string>
+    <string name="screen_disclosure_body">Cleankets clears app caches by driving Android Settings for you. To do that it needs an Accessibility service.\n\nThe service can read what is on screen. Cleankets limits it to the Settings app, reads controls only during a cleanup you explicitly start, stores nothing, and sends nothing anywhere.\n\nYou can turn the service off at any time in Android Accessibility settings.</string>
+    <string name="disclosure_consent">I understand and agree to let Cleankets read Settings controls during a cleanup</string>
+    <string name="disclosure_restricted_note">If Android shows &quot;Restricted settings&quot;, open Cleankets app info first. Tap the three-dot menu, choose Allow restricted settings, confirm, then return here and enable the service.</string>
+    <string name="action_open_app_info">Open Cleankets app info</string>
+    <string name="action_open_accessibility_settings">Open Accessibility settings</string>
+    <string name="action_continue">Continue</string>
+
+    <string name="screen_setup_title">Set up Cleankets</string>
+    <string name="screen_setup_subtitle">Three quick steps. Android requires you to confirm these yourself; Cleankets cannot switch them on for you.</string>
+    <string name="setup_step1_title">1. Allow restricted settings</string>
+    <string name="setup_step1_body">Open Cleankets app info, tap the three-dot menu, choose Allow restricted settings, then confirm with your lock screen. Needed for sideloaded APKs on Android 13+.</string>
+    <string name="setup_step1_action">Open app info</string>
+    <string name="setup_step1_confirm">I allowed restricted settings</string>
+    <string name="setup_step2_title">2. Turn on the cache assistant</string>
+    <string name="setup_step2_body">Open Accessibility settings, choose Cleankets cache assistant, and switch it on.</string>
+    <string name="setup_step2_action">Open Accessibility</string>
+    <string name="setup_step3_title">3. Allow usage access</string>
+    <string name="setup_step3_body">Needed to read per-app cache sizes. This is read-only and is never used for tracking.</string>
+    <string name="setup_step3_action">Open Usage access</string>
+    <string name="setup_progress">%1$d of 3 ready</string>
+    <string name="setup_ready">Ready to scan</string>
+    <string name="setup_not_ready">Finish the steps above</string>
+    <string name="setup_refresh">Refresh status</string>
+
+    <string name="home_title">Cleankets</string>
+    <string name="home_subtitle">Scan cache sizes, choose apps, then clear only what you selected.</string>
+    <string name="status_accessibility_on">Assistant on</string>
+    <string name="status_accessibility_off">Assistant off</string>
+    <string name="status_usage_on">Usage on</string>
+    <string name="status_usage_off">Usage off</string>
+
+    <string name="restricted_title">Seeing &quot;Restricted settings&quot;?</string>
+    <string name="restricted_body">Android 13+ blocks Accessibility for apps installed outside a store. Open app info, tap the three-dot menu, choose Allow restricted settings, confirm, then switch on Cleankets cache assistant.</string>
+    <string name="action_app_info">Open app info</string>
+    <string name="action_accessibility_settings_short">Accessibility</string>
+
+    <string name="usage_access_title">Cache sizes need Usage access</string>
+    <string name="usage_access_body">Cleankets reads per-app cache sizes from Android storage statistics. It is read-only and is never used for tracking.</string>
+    <string name="action_usage_access">Open Usage access</string>
+
+    <string name="action_scan">Scan caches</string>
+    <string name="home_empty">Tap Scan caches to see app cache sizes. Nothing is read until you ask.</string>
+    <plurals name="scan_scanned_count">
+        <item quantity="one">%1$d app scanned</item>
+        <item quantity="other">%1$d apps scanned</item>
+    </plurals>
+    <string name="scan_all_caches">All known caches: %1$s</string>
+    <string name="scan_selected_caches">Selected known caches: %1$s</string>
+    <plurals name="scan_unknown_count">
+        <item quantity="one">%1$d app with unknown size</item>
+        <item quantity="other">%1$d apps with unknown size</item>
+    </plurals>
+    <string name="action_select_all">Select all</string>
+    <string name="action_clear_selection">Clear selection</string>
+    <plurals name="action_clear_selected_count">
+        <item quantity="one">Clear %1$d app (%2$s)</item>
+        <item quantity="other">Clear %1$d apps (%2$s)</item>
+    </plurals>
+    <plurals name="action_clear_selected_count_unknown">
+        <item quantity="one">Clear %1$d app (size unknown)</item>
+        <item quantity="other">Clear %1$d apps (size unknown)</item>
+    </plurals>
+    <string name="action_logs">Diagnostics</string>
+    <string name="action_setup">Setup guide</string>
+
+    <string name="screen_progress_title">Clearing caches</string>
+    <string name="action_stop">Stop</string>
+    <string name="progress_format">%1$d of %2$d</string>
+    <string name="outcome_cleaned">Cleared and verified</string>
+    <string name="outcome_unknown">Could not verify</string>
+    <string name="outcome_failed">Settings did not respond</string>
+    <string name="outcome_skipped">Skipped</string>
+    <string name="outcome_cancelled">Stopped</string>
+
+    <string name="screen_summary_title">Done</string>
+    <string name="summary_note">Verified means Settings showed a disabled Clear cache button, the cache size dropped, or Settings returned to App info after the press. Android does not report exact reclaimed bytes to third-party apps.</string>
+    <string name="action_back">Back to apps</string>
+
+    <string name="screen_logs_title">Diagnostics</string>
+    <string name="logs_empty">No events yet.</string>
+    <string name="action_refresh_logs">Refresh</string>
+    <string name="action_clear_logs">Clear</string>
+    <string name="action_copy_logs">Copy logs</string>
+
+    <string name="error_service_unavailable">Cache assistant is not connected. Turn it on in Accessibility settings and try again.</string>
+
+    <string name="action_open_settings">Open settings</string>
+    <string name="screen_settings_title">Settings</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_section_preferences">Preferences</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_version_unknown">Unknown</string>
+    <string name="settings_privacy_title">Privacy</string>
+    <string name="settings_privacy_body">Cleankets never stores or sends screen content. Diagnostics stay in process memory and are never uploaded.</string>
+    <string name="settings_setup_title">Setup guide</string>
+    <string name="settings_setup_body">Review the three setup steps</string>
+    <string name="settings_diagnostics_title">Diagnostics</string>
+    <string name="settings_diagnostics_body">View the local event log</string>
+    <string name="settings_assistant_title">Cache assistant</string>
+    <string name="settings_usage_title">Usage access</string>
+    <string name="settings_status_on">On</string>
+    <string name="settings_status_off">Off</string>
+    <string name="settings_safety_title">Safety limits</string>
+    <string name="settings_safety_body">Cleankets presses only Clear cache. It never presses Clear data, Force stop, Uninstall, or Disable, never taps coordinates, and reads Settings controls only during a cleanup you start.</string>
+    <string name="action_reset_setup">Reset setup confirmation</string>
+</resources>
