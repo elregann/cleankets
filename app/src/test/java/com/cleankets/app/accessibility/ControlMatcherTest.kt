@@ -246,6 +246,38 @@ class ControlMatcherTest {
     }
 
     @Test
+    fun `indonesian cache-then-data labels are never treated as clear cache`() {
+        val root = node(
+            path = emptyList(),
+            children = listOf(
+                node(path = listOf(0), text = "Hapus cache dan data", isClickable = true),
+                node(path = listOf(1), text = "Bersihkan cache dan data", isClickable = true),
+                node(path = listOf(2), text = "Hapus cache & data", isClickable = true),
+            ),
+        )
+        val tree = UiTree(root)
+
+        assertNull(ControlMatcher.findClearCache(tree))
+        assertNull(ControlMatcher.findClearDataButton(tree))
+        assertNull(ControlMatcher.findDialogCacheOption(tree))
+    }
+
+    @Test
+    fun `any label mentioning both cache and data is rejected as destructive`() {
+        val root = node(
+            path = emptyList(),
+            children = listOf(
+                node(path = listOf(0), text = "Clear cache and user data", isClickable = true),
+                node(path = listOf(1), text = "Hapus data cache aplikasi", isClickable = true),
+            ),
+        )
+        val tree = UiTree(root)
+
+        assertNull(ControlMatcher.findClearCache(tree))
+        assertNull(ControlMatcher.findDialogCacheOption(tree))
+    }
+
+    @Test
     fun `dialog cache option matches but clear all data does not`() {
         val root = node(
             path = emptyList(),

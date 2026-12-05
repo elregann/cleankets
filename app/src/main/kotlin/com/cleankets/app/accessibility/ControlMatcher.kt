@@ -93,8 +93,7 @@ object ControlMatcher {
     /** Live-node identity check used by [ClickGuard] just before the click. */
     fun matchesSubtreeIdentity(expected: UiNode, subtreeLabels: List<String>): Boolean {
         val expectedLabels = identityLabels(expected)
-        if (expectedLabels.isEmpty()) return false
-        return subtreeLabels.any { raw ->
+        return expectedLabels.isNotEmpty() && subtreeLabels.any { raw ->
             val normalized = SettingsLabels.normalized(raw) ?: return@any false
             expectedLabels.any { label ->
                 normalized == label ||
@@ -120,8 +119,7 @@ object ControlMatcher {
             SettingsLabels.normalized(actualText),
             SettingsLabels.normalized(actualDescription),
         )
-        if (actualLabels.isEmpty()) return false
-        return identityLabels(expected).any { label ->
+        return actualLabels.isNotEmpty() && identityLabels(expected).any { label ->
             actualLabels.any { actual ->
                 actual == label || actual.startsWith("$label ") || actual.startsWith("$label,")
             }
@@ -214,11 +212,16 @@ object ControlMatcher {
         queue.addLast(node)
         while (queue.isNotEmpty()) {
             val current = queue.removeFirst()
-            if (hasLabel(current, forbidden)) return true
+            if (hasLabel(current, forbidden) || mentionsCacheAndData(current)) return true
             current.children.forEach { queue.addLast(it) }
         }
         return false
     }
+
+    /** Any label that mentions both cache and data is treated as destructive. */
+    private fun mentionsCacheAndData(node: UiNode): Boolean =
+        SettingsLabels.mentionsCacheAndData(node.text) ||
+            SettingsLabels.mentionsCacheAndData(node.contentDescription)
 
     private fun isCacheControl(node: UiNode): Boolean {
         if (hasLabel(node, SettingsLabels.DANGEROUS)) return false

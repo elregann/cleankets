@@ -120,6 +120,19 @@ class CleanketsViewModel(
 
     fun stop() {
         CleanupController.stop()
+        // If the service is already gone, there will be no finish callback.
+        recoverIfBatchInterrupted()
+    }
+
+    fun recoverIfBatchInterrupted() {
+        val interrupted = BatchUiRecovery.interruptedResults(
+            progress = _progress.value,
+            finished = _finished.value,
+            serviceConnected = CleanupController.isServiceConnected(),
+        ) ?: return
+        _finished.value = interrupted
+        _error.value = "batch_interrupted"
+        if (CleanupRefresh.shouldRescan(interrupted)) scan()
     }
 
     fun reset() {

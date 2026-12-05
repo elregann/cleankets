@@ -51,4 +51,6 @@ object CleanupController {
     fun stop() {
         AccessibilityBridge.service?.stopCurrent()
     }
+
+    fun isServiceConnected(): Boolean = AccessibilityBridge.service != null
 }

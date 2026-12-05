@@ -66,6 +66,7 @@ fun DisclosureScreen(
 
         Button(
             onClick = onOpenSettings,
+            enabled = DisclosureGate.canOpenAccessibility(understood),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.action_open_accessibility_settings))

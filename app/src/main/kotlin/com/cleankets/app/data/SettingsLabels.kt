@@ -80,6 +80,8 @@ object SettingsLabels {
         "Clear cache and data",
         "Hapus semua data",
         "Hapus data dan cache",
+        "Hapus cache dan data",
+        "Bersihkan cache dan data",
         "Force stop",
         "Paksa berhenti",
         "Uninstall",
@@ -88,4 +90,19 @@ object SettingsLabels {
         "Nonaktifkan",
         "Clear storage",
     )
+
+    private val CACHE_TOKENS: Set<String> = setOf("cache", "tembolok", "sampah")
+    private val DATA_TOKENS: Set<String> = setOf("data")
+
+    /**
+     * A label that names both cache and data is destructive, regardless of word
+     * order or language. This is a safety net for OEM strings not in [DANGEROUS].
+     */
+    fun mentionsCacheAndData(value: String?): Boolean {
+        val candidate = normalized(value) ?: return false
+        val words = candidate.split(' ', ',', '&')
+        val hasCache = words.any { it in CACHE_TOKENS }
+        val hasData = words.any { it in DATA_TOKENS }
+        return hasCache && hasData
+    }
 }

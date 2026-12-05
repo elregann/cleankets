@@ -132,13 +132,19 @@ fun CleanketsApp() {
         if (finished != null) screen = CleanketsScreen.SUMMARY
     }
 
-    // Tokens stay out of composables: string resolution belongs at the router.
-    val resolvedError = error?.let { token ->
-        if (token == "service_unavailable") {
-            stringResource(R.string.error_service_unavailable)
-        } else {
-            token
+    // If the accessibility service dies mid-batch, recover so Progress doesn't hang.
+    LaunchedEffect(accessibility, screen) {
+        if (screen == CleanketsScreen.PROGRESS) {
+            viewModel.recoverIfBatchInterrupted()
         }
+    }
+
+    // Tokens stay out of composables: string resolution belongs at the router.
+    val resolvedError = when (error) {
+        "service_unavailable" -> stringResource(R.string.error_service_unavailable)
+        "batch_interrupted" -> stringResource(R.string.error_batch_interrupted)
+        null -> null
+        else -> error
     }
 
     when (screen) {

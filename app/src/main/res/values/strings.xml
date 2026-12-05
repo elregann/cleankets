@@ -90,6 +90,7 @@
     <string name="action_copy_logs">Copy logs</string>
 
     <string name="error_service_unavailable">Cache assistant is not connected. Turn it on in Accessibility settings and try again.</string>
+    <string name="error_batch_interrupted">The cache assistant stopped before the batch finished. Review the results below.</string>
 
     <string name="action_open_settings">Open settings</string>
     <string name="screen_settings_title">Settings</string>
